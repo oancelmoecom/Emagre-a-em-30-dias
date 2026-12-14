@@ -1,0 +1,8 @@
+{
+  "name": "Emagreça em 30 Dias",
+  "description": "Plano digital de 30 dias para organizar sua alimentação, incluir exercícios na rotina e construir hábitos mais saudáveis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
