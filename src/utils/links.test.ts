@@ -34,13 +34,15 @@ test('buildCheckoutUrl returns exact base URL when no tracking params exist', ()
   assert.equal(buildCheckoutUrl(OFFICIAL_CHECKOUT_URL, ''), OFFICIAL_CHECKOUT_URL);
 });
 
-test('buildCheckoutUrl preserves UTM and fbclid parameters without modifying base URL', () => {
+test('buildCheckoutUrl preserves UTM, fbclid, and affiliate parameters without modifying base URL', () => {
   const result = buildCheckoutUrl(
     OFFICIAL_CHECKOUT_URL,
     '?utm_source=meta&utm_campaign=verao&fbclid=abc123&unrelated=ignore',
   );
   const parsed = new URL(result);
-  assert.equal(`${parsed.origin}${parsed.pathname}`, OFFICIAL_CHECKOUT_URL);
+  const expectedBase = new URL(OFFICIAL_CHECKOUT_URL);
+  assert.equal(`${parsed.origin}${parsed.pathname}`, `${expectedBase.origin}${expectedBase.pathname}`);
+  assert.equal(parsed.searchParams.get('affiliate'), 'PpNoPy2C');
   assert.equal(parsed.searchParams.get('utm_source'), 'meta');
   assert.equal(parsed.searchParams.get('utm_campaign'), 'verao');
   assert.equal(parsed.searchParams.get('fbclid'), 'abc123');

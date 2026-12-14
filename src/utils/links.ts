@@ -1,5 +1,6 @@
 export const OFFICIAL_VSL_URL = 'https://youtu.be/x990GLeFeHI?is=8sC7ALdLJ1HPeF26';
-export const OFFICIAL_CHECKOUT_URL = 'https://pay.cakto.com.br/emrczj3_1450662';
+export const OFFICIAL_CHECKOUT_URL =
+  'https://pay.cakto.com.br/emrczj3_1450662?affiliate=PpNoPy2C';
 
 const PRESERVED_TRACKING_PARAMS = [
   'utm_source',
