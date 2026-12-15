@@ -5,6 +5,7 @@ import {
   OFFICIAL_VSL_URL,
   buildCheckoutUrl,
   buildYouTubeEmbedUrl,
+  buildYouTubeThumbnailUrl,
   parseYouTubeVideoId,
 } from './links';
 import { toggleFaqItem } from './faqLogic';
@@ -28,6 +29,17 @@ test('parseYouTubeVideoId handles standard watch and embed URLs', () => {
 test('buildYouTubeEmbedUrl returns privacy-enhanced embed endpoint for official VSL', () => {
   const embed = buildYouTubeEmbedUrl(OFFICIAL_VSL_URL);
   assert.ok(embed.startsWith('https://www.youtube-nocookie.com/embed/qT8vpv8ECZY?'));
+});
+
+test('buildYouTubeThumbnailUrl returns YouTube video cover URL for official VSL', () => {
+  assert.equal(
+    buildYouTubeThumbnailUrl(OFFICIAL_VSL_URL),
+    'https://i.ytimg.com/vi/qT8vpv8ECZY/sddefault.jpg',
+  );
+  assert.equal(
+    buildYouTubeThumbnailUrl(OFFICIAL_VSL_URL, 'hqdefault'),
+    'https://i.ytimg.com/vi/qT8vpv8ECZY/hqdefault.jpg',
+  );
 });
 
 test('buildCheckoutUrl returns exact base URL when no tracking params exist', () => {

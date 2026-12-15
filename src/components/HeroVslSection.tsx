@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import { Play } from 'lucide-react';
 import { HERO_CONTENT } from '../data/landingContent';
-import { buildYouTubeEmbedUrl, OFFICIAL_VSL_URL } from '../utils/links';
+import {
+  buildYouTubeEmbedUrl,
+  buildYouTubeThumbnailUrl,
+  OFFICIAL_VSL_URL,
+} from '../utils/links';
 import { PurchaseButton } from './PurchaseButton';
 
 interface HeroVslSectionProps {
@@ -10,7 +14,9 @@ interface HeroVslSectionProps {
 
 export function HeroVslSection({ checkoutUrl }: HeroVslSectionProps) {
   const [isPlayingVideo, setIsPlayingVideo] = useState(false);
+  const [thumbQuality, setThumbQuality] = useState<'sddefault' | 'hqdefault'>('sddefault');
   const embedUrl = `${buildYouTubeEmbedUrl(OFFICIAL_VSL_URL)}&autoplay=1`;
+  const thumbnailUrl = buildYouTubeThumbnailUrl(OFFICIAL_VSL_URL, thumbQuality);
 
   return (
     <section
@@ -75,34 +81,28 @@ export function HeroVslSection({ checkoutUrl }: HeroVslSectionProps) {
                   <button
                     type="button"
                     onClick={() => setIsPlayingVideo(true)}
-                    aria-label="Assistir vídeo de apresentação do programa Emagreça em 30 Dias"
-                    className="group relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[#0D0D10] p-6 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EF152D]"
+                    aria-label="Assistir ao vídeo do programa Emagreça em 30 Dias"
+                    className="group relative flex h-full w-full items-center justify-center overflow-hidden bg-[#0D0D10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EF152D]"
                   >
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(239,21,45,0.28),rgba(8,8,8,0.92)_72%)]"
+                    <img
+                      src={thumbnailUrl}
+                      alt="Capa do vídeo Emagreça em 30 Dias"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      onError={() => {
+                        if (thumbQuality === 'sddefault') {
+                          setThumbQuality('hqdefault');
+                        }
+                      }}
+                      className="absolute inset-0 h-full w-full object-cover scale-[1.02] transition-transform duration-300 group-hover:scale-[1.05]"
                     />
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-[#EF152D] to-transparent"
+                      className="pointer-events-none absolute inset-0 bg-black/20 transition-colors duration-200 group-hover:bg-black/10"
                     />
-
-                    <div className="relative z-10 flex flex-col items-center">
-                      <span className="font-display text-xs font-bold uppercase tracking-widest text-[#EF152D]">
-                        Apresentação do programa
-                      </span>
-                      <p className="mt-1.5 font-display text-lg sm:text-2xl font-extrabold tracking-tight text-white">
-                        Emagreça em <span className="text-[#EF152D]">30 Dias</span>
-                      </p>
-
-                      <span className="mt-4 inline-flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full bg-[#EF152D] text-white shadow-[0_12px_30px_rgba(239,21,45,0.65)] transition-transform duration-200 group-hover:scale-105">
-                        <Play className="h-6 w-6 sm:h-7 sm:w-7 translate-x-0.5 fill-current" aria-hidden="true" />
-                      </span>
-
-                      <span className="mt-3.5 text-xs sm:text-sm font-semibold text-zinc-200">
-                        Clique para assistir ao vídeo
-                      </span>
-                    </div>
+                    <span className="relative z-10 inline-flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full bg-[#EF152D] text-white shadow-[0_12px_30px_rgba(239,21,45,0.7)] transition-transform duration-200 group-hover:scale-105">
+                      <Play className="h-6 w-6 sm:h-7 sm:w-7 translate-x-0.5 fill-current" aria-hidden="true" />
+                    </span>
                   </button>
                 )}
               </div>

@@ -1,5 +1,9 @@
 import { CalendarDays, Clock, Dumbbell, Home, Utensils } from 'lucide-react';
-import { DELIVERABLES, type DeliverableItem } from '../data/landingContent';
+import {
+  DELIVERABLES,
+  PRODUCT_MOCKUP_IMAGE,
+  type DeliverableItem,
+} from '../data/landingContent';
 import { ScrollReveal } from './ScrollReveal';
 
 const ICON_MAP: Record<DeliverableItem['iconName'], typeof CalendarDays> = {
@@ -28,6 +32,22 @@ export function DeliverablesSection() {
           >
             O que você vai receber
           </h2>
+        </ScrollReveal>
+
+        <ScrollReveal className="mt-8 flex justify-center">
+          <div className="relative w-full max-w-[340px] sm:max-w-[440px]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-4 rounded-full bg-[radial-gradient(circle,rgba(239,21,45,0.22),transparent_70%)] blur-2xl"
+            />
+            <img
+              src={PRODUCT_MOCKUP_IMAGE}
+              alt="Mockup do guia digital Emagreça em 30 Dias em notebook e celular"
+              loading="lazy"
+              decoding="async"
+              className="relative h-auto w-full object-contain drop-shadow-[0_22px_40px_rgba(0,0,0,0.75)]"
+            />
+          </div>
         </ScrollReveal>
 
         <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6">

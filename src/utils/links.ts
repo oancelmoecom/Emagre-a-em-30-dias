@@ -40,6 +40,14 @@ export function buildYouTubeEmbedUrl(videoUrl: string = OFFICIAL_VSL_URL): strin
   return `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3`;
 }
 
+export function buildYouTubeThumbnailUrl(
+  videoUrl: string = OFFICIAL_VSL_URL,
+  quality: 'sddefault' | 'hqdefault' = 'sddefault',
+): string {
+  const videoId = parseYouTubeVideoId(videoUrl) || 'qT8vpv8ECZY';
+  return `https://i.ytimg.com/vi/${videoId}/${quality}.jpg`;
+}
+
 export function buildCheckoutUrl(
   baseUrl: string = OFFICIAL_CHECKOUT_URL,
   currentSearch: string = '',

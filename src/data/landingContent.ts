@@ -41,6 +41,9 @@ export interface FaqItem {
   paymentMethods?: PaymentMethodItem[];
 }
 
+export const PRODUCT_MOCKUP_IMAGE =
+  '/assets/aistudio/Mockup_de_E-book_Fitness_em_Dispositivos_b1f500c6.png';
+
 export const HERO_CONTENT = {
   eyebrow: 'Material Digital · Acesso Imediato',
   titleStart: 'Organize sua alimentação e seus treinos em um ',
