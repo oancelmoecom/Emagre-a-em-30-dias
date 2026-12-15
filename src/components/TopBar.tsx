@@ -5,7 +5,7 @@ interface TopBarProps {
 export function TopBar({ checkoutUrl }: TopBarProps) {
   return (
     <header className="sticky top-0 z-40 h-16 border-b border-white/10 bg-[#080808]/95 backdrop-blur-md">
-      <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <a
           href="#inicio"
           className="font-display text-base sm:text-lg font-extrabold tracking-tight text-white whitespace-nowrap shrink-0"
@@ -15,7 +15,7 @@ export function TopBar({ checkoutUrl }: TopBarProps) {
 
         <nav
           aria-label="Navegação principal"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-300"
+          className="hidden md:flex items-center md:gap-4 lg:gap-6 text-sm font-medium text-zinc-300"
         >
           <a
             href="#receber"
@@ -33,7 +33,13 @@ export function TopBar({ checkoutUrl }: TopBarProps) {
             href="#resultados"
             className="hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0"
           >
-            Resultados
+            Registros
+          </a>
+          <a
+            href="#oferta"
+            className="hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0"
+          >
+            Oferta
           </a>
           <a
             href="#faq"
@@ -48,9 +54,9 @@ export function TopBar({ checkoutUrl }: TopBarProps) {
             href={checkoutUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="animate-cta-pulse inline-flex min-h-[40px] items-center justify-center rounded-lg bg-[#EF152D] px-4 py-2 font-display text-xs sm:text-sm font-bold text-white transition-colors duration-150 hover:bg-[#D41026] whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[40px] items-center justify-center rounded-lg bg-[#EF152D] px-4 py-2 font-display text-xs sm:text-sm font-bold text-white transition-colors duration-150 hover:bg-[#D41026] whitespace-nowrap shrink-0"
           >
-            Começar agora
+            Garantir acesso
           </a>
         </div>
       </div>

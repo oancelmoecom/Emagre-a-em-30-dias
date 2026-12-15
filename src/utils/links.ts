@@ -1,4 +1,4 @@
-export const OFFICIAL_VSL_URL = 'https://youtu.be/x990GLeFeHI?is=8sC7ALdLJ1HPeF26';
+export const OFFICIAL_VSL_URL = 'https://youtu.be/qT8vpv8ECZY';
 export const OFFICIAL_CHECKOUT_URL =
   'https://pay.cakto.com.br/emrczj3_1450662?affiliate=PpNoPy2C';
 
@@ -21,7 +21,7 @@ export function parseYouTubeVideoId(url: string): string | null {
       const id = parsed.pathname.replace(/^\/+/, '').split('/')[0];
       return id || null;
     }
-    if (parsed.hostname.includes('youtube.com')) {
+    if (parsed.hostname.includes('youtube.com') || parsed.hostname.includes('youtube-nocookie.com')) {
       if (parsed.pathname.startsWith('/embed/')) {
         const id = parsed.pathname.replace('/embed/', '').split('/')[0];
         return id || null;
@@ -36,11 +36,8 @@ export function parseYouTubeVideoId(url: string): string | null {
 }
 
 export function buildYouTubeEmbedUrl(videoUrl: string = OFFICIAL_VSL_URL): string {
-  const videoId = parseYouTubeVideoId(videoUrl);
-  if (!videoId) {
-    return 'https://www.youtube.com/embed/x990GLeFeHI?rel=0&modestbranding=1';
-  }
-  return `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&playsinline=1`;
+  const videoId = parseYouTubeVideoId(videoUrl) || 'qT8vpv8ECZY';
+  return `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&modestbranding=1&playsinline=1&iv_load_policy=3`;
 }
 
 export function buildCheckoutUrl(

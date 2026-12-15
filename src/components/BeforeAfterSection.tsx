@@ -1,7 +1,6 @@
-import { useEffect, useState } from 'react';
-import { Expand, ImageIcon, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Expand, ImageIcon, X } from 'lucide-react';
 import { BEFORE_AFTER_ITEMS, type BeforeAfterItem } from '../data/landingContent';
-import { InteractiveLoopTrack } from './InteractiveLoopTrack';
 import { ScrollReveal } from './ScrollReveal';
 
 function BeforeAfterCard({
@@ -15,55 +14,10 @@ function BeforeAfterCard({
   onImageError: () => void;
   onSelect: () => void;
 }) {
-  const cardSurface: Record<BeforeAfterItem['variant'], string> = {
-    'crimson-split': 'border-[#EF152D]/50 bg-[#121212]',
-    'obsidian-frame': 'border-white/20 bg-[#0D0D0D]',
-    'editorial-bar': 'border-white/15 bg-[#151515]',
-    'contrast-edge': 'border-zinc-700 bg-[#111111]',
-    'athletic-tag': 'border-[#EF152D]/35 bg-[#141414]',
-  };
-
-  const labelStyle: Record<
-    BeforeAfterItem['variant'],
-    { before: string; after: string; header: string }
-  > = {
-    'crimson-split': {
-      header: 'bg-[#181818] text-zinc-300',
-      before: 'bg-[#1D1D1F] text-zinc-200',
-      after: 'bg-[#EF152D] text-white',
-    },
-    'obsidian-frame': {
-      header: 'bg-black text-zinc-400',
-      before: 'bg-white text-[#080808]',
-      after: 'bg-[#EF152D] text-white',
-    },
-    'editorial-bar': {
-      header: 'bg-[#EF152D] text-white',
-      before: 'bg-[#18181B] text-zinc-300 border-r border-white/10',
-      after: 'bg-[#080808] text-[#EF152D]',
-    },
-    'contrast-edge': {
-      header: 'bg-[#121212] text-zinc-300',
-      before: 'bg-zinc-900 text-zinc-300 border-r border-white/15',
-      after: 'bg-white text-[#080808]',
-    },
-    'athletic-tag': {
-      header: 'bg-[#19191B] text-white',
-      before: 'bg-[#080808] text-zinc-300 border-r border-white/10',
-      after: 'bg-[#EF152D] text-white',
-    },
-  };
-
-  const styles = labelStyle[item.variant];
-
   return (
-    <article
-      className={`group flex w-[285px] sm:w-[340px] shrink-0 flex-col overflow-hidden rounded-2xl border ${cardSurface[item.variant]} transition-colors duration-150 hover:border-[#EF152D]`}
-    >
-      <div
-        className={`flex items-center justify-between border-b border-white/10 px-4 py-2.5 text-xs font-semibold ${styles.header}`}
-      >
-        <span className="font-display font-bold tabular-nums">{item.index}</span>
+    <article className="group snap-start flex w-[270px] sm:w-[310px] shrink-0 flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#121212] transition-colors duration-150 hover:border-[#EF152D]">
+      <div className="flex items-center justify-between border-b border-white/10 bg-[#181818] px-4 py-2.5 text-xs font-semibold text-zinc-300">
+        <span className="font-display font-bold text-[#EF152D] tabular-nums">{item.index}</span>
         <span>{item.caption}</span>
       </div>
 
@@ -82,6 +36,8 @@ function BeforeAfterCard({
           <img
             src={item.imageSrc}
             alt={item.alt}
+            loading="lazy"
+            decoding="async"
             draggable={false}
             referrerPolicy="no-referrer"
             onError={onImageError}
@@ -96,15 +52,15 @@ function BeforeAfterCard({
 
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute right-2.5 top-2.5 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#080808]/75 text-white backdrop-blur-sm transition-colors group-hover:bg-[#EF152D]"
+          className="pointer-events-none absolute right-2.5 top-2.5 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#080808]/80 text-white backdrop-blur-sm transition-colors group-hover:bg-[#EF152D]"
         >
           <Expand className="h-4 w-4" />
         </span>
       </button>
 
       <div className="grid grid-cols-2 border-t border-white/10 text-center font-display text-xs font-extrabold tracking-widest uppercase">
-        <div className={`py-2.5 ${styles.before}`}>Antes</div>
-        <div className={`py-2.5 ${styles.after}`}>Depois</div>
+        <div className="border-r border-white/10 bg-[#181818] py-2.5 text-zinc-200">Antes</div>
+        <div className="bg-[#EF152D] py-2.5 text-white">Depois</div>
       </div>
     </article>
   );
@@ -113,6 +69,7 @@ function BeforeAfterCard({
 export function BeforeAfterSection() {
   const [selectedItem, setSelectedItem] = useState<BeforeAfterItem | null>(null);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const scrollerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!selectedItem) {
@@ -127,40 +84,70 @@ export function BeforeAfterSection() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedItem]);
 
+  const scrollByStep = (direction: -1 | 1) => {
+    const el = scrollerRef.current;
+    if (!el) {
+      return;
+    }
+    el.scrollBy({
+      left: direction * 330,
+      behavior: 'smooth',
+    });
+  };
+
   return (
     <section
       id="resultados"
-      className="bg-[#080808] py-16 sm:py-24 text-white border-t border-white/10 overflow-hidden"
+      className="bg-[#080808] py-14 sm:py-20 text-white border-t border-white/10 overflow-hidden"
       aria-labelledby="antes-depois-heading"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <ScrollReveal className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-wide text-[#EF152D]">
-            Histórias reais de constância
-          </p>
-          <h2
-            id="antes-depois-heading"
-            className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white text-balance"
-          >
-            Cada jornada começa com uma decisão.
-          </h2>
-          <p className="mt-3 text-base sm:text-lg leading-relaxed text-zinc-300">
-            Veja histórias de evolução e transformação de mulheres que colocaram novos hábitos em
-            prática. Arraste para os lados para explorar.
-          </p>
-        </ScrollReveal>
-      </div>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <ScrollReveal className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#EF152D]">
+              Registros ilustrativos de hábitos
+            </p>
+            <h2
+              id="antes-depois-heading"
+              className="mt-2 font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-white text-balance"
+            >
+              Cada jornada tem o seu próprio ritmo.
+            </h2>
+            <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-zinc-300">
+              Exemplos visuais enviados no material. Deslize horizontalmente ou toque em uma imagem
+              para ampliar.
+            </p>
+          </ScrollReveal>
 
-      <ScrollReveal delay={0.08}>
-        <InteractiveLoopTrack
-          items={BEFORE_AFTER_ITEMS}
-          ariaLabel="comparativos de antes e depois"
-          edgeFadeColor="#080808"
-          controlsVariant="dark"
-          speedPxPerSec={38}
-          getKey={(item, copyIdx, itemIdx) => `${item.id}-${copyIdx}-${itemIdx}`}
-          renderItem={(item) => (
+          <div className="flex items-center gap-2 shrink-0 self-end">
+            <button
+              type="button"
+              onClick={() => scrollByStep(-1)}
+              aria-label="Rolar comparativos para a esquerda"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-[#121212] text-white transition-colors duration-150 hover:border-[#EF152D] hover:bg-[#EF152D]"
+            >
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollByStep(1)}
+              aria-label="Rolar comparativos para a direita"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-[#121212] text-white transition-colors duration-150 hover:border-[#EF152D] hover:bg-[#EF152D]"
+            >
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        <div
+          ref={scrollerRef}
+          role="region"
+          aria-label="Galeria de registros ilustrativos"
+          className="no-scrollbar mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2"
+        >
+          {BEFORE_AFTER_ITEMS.map((item) => (
             <BeforeAfterCard
+              key={item.id}
               item={item}
               hasFailed={Boolean(failedImages[item.id])}
               onImageError={() =>
@@ -171,14 +158,13 @@ export function BeforeAfterSection() {
               }
               onSelect={() => setSelectedItem(item)}
             />
-          )}
-        />
-      </ScrollReveal>
+          ))}
+        </div>
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <p className="mt-8 text-xs sm:text-sm leading-relaxed text-zinc-400">
-          Registros reais divulgados com autorização. Cada corpo responde no seu próprio ritmo e os
-          resultados podem variar de pessoa para pessoa conforme a aplicação individual dos hábitos.
+        <p className="mt-6 rounded-xl border border-white/10 bg-[#121212] px-4 py-3 text-xs sm:text-sm leading-relaxed text-zinc-400">
+          Aviso de transparência: não representam promessa nem garantia de resultados físicos
+          específicos; cada pessoa responde de maneira individual conforme seus hábitos, rotina e
+          condições de saúde.
         </p>
       </div>
 

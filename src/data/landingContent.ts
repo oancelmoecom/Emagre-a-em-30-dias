@@ -1,6 +1,7 @@
 export interface IdentificationItem {
   id: string;
   index: string;
+  title: string;
   question: string;
 }
 
@@ -25,15 +26,6 @@ export interface BeforeAfterItem {
   imageSrc: string;
   alt: string;
   caption: string;
-  variant: 'crimson-split' | 'obsidian-frame' | 'editorial-bar' | 'contrast-edge' | 'athletic-tag';
-}
-
-export interface TestimonialItem {
-  id: string;
-  name: string;
-  profession: string;
-  avatarSrc: string;
-  quote: string;
 }
 
 export interface PaymentMethodItem {
@@ -50,49 +42,63 @@ export interface FaqItem {
 }
 
 export const HERO_CONTENT = {
+  eyebrow: 'Material Digital · Acesso Imediato',
+  titleStart: 'Organize sua alimentação e seus treinos em um ',
+  titleHighlight: 'plano prático de 30 dias',
   subtitle:
-    'Organize sua alimentação, inclua exercícios na rotina e crie hábitos saudáveis com um plano direto de 30 dias.',
-  ctaLabel: 'QUERO COMEÇAR MEU PLANO AGORA',
-  trustIndicators: ['Acesso digital', 'Compra segura', 'Garantia de 30 dias'],
+    'Um guia digital objetivo para estruturar suas refeições diárias, incluir exercícios possíveis na rotina e construir hábitos saudáveis no seu ritmo.',
+  ctaLabel: 'GARANTIR ACESSO POR R$ 19,90',
+  secondaryCtaLabel: 'Ver o que está incluído',
+  trustIndicators: ['Entrega digital', 'Checkout seguro', 'Garantia de 30 dias'],
 };
 
 export const MARQUEE_BANNER_ITEMS = [
   'Emagreça em 30 Dias',
-  'Não perca a oportunidade de transformar sua rotina até o fim do ano',
-  'Plano completo de alimentação e exercícios',
-  'Comece hoje com garantia de 30 dias',
+  'Plano prático de alimentação e exercícios',
+  'Opções para fazer em casa ou na academia',
+  'Material digital por R$ 19,90',
 ];
 
 export const IDENTIFICATION_ITEMS: IdentificationItem[] = [
   {
     id: 'consistency',
     index: '01',
-    question: 'Você começa uma rotina, mas tem dificuldade para manter a consistência?',
+    title: 'Dificuldade de manter o ritmo',
+    question:
+      'Você começa a cuidar da rotina em uma semana, mas sente falta de um roteiro claro para continuar nos dias seguintes.',
   },
   {
     id: 'nutrition',
     index: '02',
-    question: 'Sente dificuldade para organizar sua alimentação?',
+    title: 'Dúvidas ao montar as refeições',
+    question:
+      'Quer organizar sua alimentação de forma equilibrada e prática, sem depender de dietas restritivas ou complicadas.',
   },
   {
     id: 'exercises',
     index: '03',
-    question: 'Não sabe quais exercícios fazer ou por onde começar?',
+    title: 'Falta de clareza nos exercícios',
+    question:
+      'Precisa de sugestões simples para iniciantes, sabendo exatamente como começar em casa ou na academia.',
   },
   {
     id: 'time',
     index: '04',
-    question: 'Tem pouco tempo disponível durante o dia?',
+    title: 'Pouco tempo no dia a dia',
+    question:
+      'Tem uma rotina corrida e busca orientações objetivas que caibam nos horários que você realmente tem disponíveis.',
   },
   {
     id: 'direction',
     index: '05',
-    question: 'Quer cuidar melhor de si, mas não consegue encontrar um caminho organizado?',
+    title: 'Desejo de ter mais constância',
+    question:
+      'Quer cuidar melhor de si com organização passo a passo, respeitando seu ritmo e sua saúde.',
   },
 ];
 
 export const IDENTIFICATION_CLOSING =
-  'Talvez você não precise de mais uma tentativa sem direção. Precisa de um plano para começar e organizar seus próximos 30 dias.';
+  'Ter um guia claro tira o peso da improvisação. O plano de 30 dias foi estruturado para ajudar você a organizar alimentação, movimento e rotina com passos possíveis.';
 
 export const DELIVERABLES: DeliverableItem[] = [
   {
@@ -100,7 +106,7 @@ export const DELIVERABLES: DeliverableItem[] = [
     index: '01',
     title: 'Plano de 30 dias',
     description:
-      'Estrutura sequencial para acompanhar dia após dia e construir constância sem improviso.',
+      'Roteiro sequencial pensado para acompanhar dia após dia e construir consistência de forma organizada.',
     iconName: 'calendar',
   },
   {
@@ -108,7 +114,7 @@ export const DELIVERABLES: DeliverableItem[] = [
     index: '02',
     title: 'Orientações alimentares',
     description:
-      'Direcionamento prático para organizar suas refeições diárias de forma equilibrada e viável.',
+      'Direcionamento prático para planejar refeições diárias equilibradas e adaptáveis à sua realidade.',
     iconName: 'utensils',
   },
   {
@@ -116,23 +122,23 @@ export const DELIVERABLES: DeliverableItem[] = [
     index: '03',
     title: 'Exercícios para iniciantes',
     description:
-      'Sugestões pensadas para quem está dando os primeiros passos e precisa de clareza na execução.',
+      'Sugestões acessíveis para quem está dando os primeiros passos e precisa de clareza ao se movimentar.',
     iconName: 'dumbbell',
   },
   {
     id: 'home-or-gym',
     index: '04',
-    title: 'Alternativas de atividades para fazer em casa ou na academia',
+    title: 'Opções para casa ou academia',
     description:
-      'Flexibilidade para escolher o ambiente que melhor se adapta à sua disponibilidade atual.',
+      'Alternativas de atividades para escolher o ambiente que melhor se adapta à sua disponibilidade atual.',
     iconName: 'home',
   },
   {
     id: 'routine-organization',
     index: '05',
-    title: 'Orientações para organizar a rotina',
+    title: 'Organização da rotina',
     description:
-      'Pontos de apoio para encaixar alimentação e movimento no seu dia a dia com menos atrito.',
+      'Pontos de apoio para encaixar alimentação e movimento no dia a dia sem excessos nem complicação.',
     iconName: 'clock',
   },
 ];
@@ -140,38 +146,38 @@ export const DELIVERABLES: DeliverableItem[] = [
 export const BENEFITS: BenefitItem[] = [
   {
     id: 'routine',
-    title: 'Mais organização na rotina',
-    description: 'Visualize seus horários e prioridades diárias com mais tranquilidade.',
+    title: 'Mais organização diária',
+    description: 'Visualize prioridades e horários para cuidar da sua rotina com mais tranquilidade.',
     iconName: 'layers',
   },
   {
     id: 'guidance',
-    title: 'Orientação para começar',
-    description: 'Um ponto de partida claro para sair da dúvida e entrar em ação.',
+    title: 'Ponto de partida definido',
+    description: 'Saia da dúvida com orientações objetivas para começar no seu próprio tempo.',
     iconName: 'compass',
   },
   {
     id: 'balanced-eating',
-    title: 'Alimentação mais equilibrada',
-    description: 'Orientações acessíveis para fazer escolhas mais conscientes ao longo do dia.',
+    title: 'Escolhas alimentares conscientes',
+    description: 'Sugestões acessíveis que valorizam o equilíbrio, sem incentivar restrições extremas.',
     iconName: 'apple',
   },
   {
     id: 'exercise-habit',
-    title: 'Incentivo à prática de exercícios',
-    description: 'Estímulo prático para incluir o movimento de forma gradual na sua semana.',
+    title: 'Estímulo gradual ao movimento',
+    description: 'Incentivo prático para incluir atividades físicas respeitando o condicionamento inicial.',
     iconName: 'activity',
   },
   {
     id: 'thirty-day-plan',
-    title: 'Um plano para acompanhar durante 30 dias',
-    description: 'Acompanhe sua evolução diária com um roteiro objetivo para um mês inteiro.',
+    title: 'Roteiro claro para 30 dias',
+    description: 'Um guia estruturado para consultar sempre que precisar manter o foco na sua rotina.',
     iconName: 'check',
   },
   {
     id: 'clarity',
-    title: 'Mais clareza sobre os próximos passos',
-    description: 'Saiba exatamente o que fazer hoje e como sustentar seus novos hábitos.',
+    title: 'Visão prática dos próximos passos',
+    description: 'Menos improviso no dia a dia e mais clareza sobre como sustentar hábitos saudáveis.',
     iconName: 'sparkles',
   },
 ];
@@ -181,137 +187,91 @@ export const BEFORE_AFTER_ITEMS: BeforeAfterItem[] = [
     id: 'evolution-01',
     index: '01',
     imageSrc: '/assets/aistudio/45670f395f9201d27e38eb95a43afffb_709cec8d.jpg',
-    alt: 'Comparativo antes e depois de participante que adotou novos hábitos na rotina',
+    alt: 'Registro comparativo ilustrativo 01 enviado pelo projeto — antes e depois',
     caption: 'Hábitos em prática',
-    variant: 'crimson-split',
   },
   {
     id: 'evolution-02',
     index: '02',
     imageSrc: '/assets/aistudio/455df4fc042b6d3c66e1118ed87b9cc4_3d6a0001.jpg',
-    alt: 'Comparativo antes e depois de participante com rotina de exercícios e organização alimentar',
+    alt: 'Registro comparativo ilustrativo 02 enviado pelo projeto — antes e depois',
     caption: 'Rotina em movimento',
-    variant: 'obsidian-frame',
   },
   {
     id: 'evolution-03',
     index: '03',
     imageSrc: '/assets/aistudio/0e995ad489a3d6d21c76f32e17d9b782_d74c85a4.jpg',
-    alt: 'Comparativo antes e depois frontal de participante que iniciou mudança de hábitos',
+    alt: 'Registro comparativo ilustrativo 03 enviado pelo projeto — antes e depois',
     caption: 'Consistência diária',
-    variant: 'editorial-bar',
   },
   {
     id: 'evolution-04',
     index: '04',
     imageSrc: '/assets/aistudio/6ec2d50511d6f1d58b3c29b5def8b161_ed03e327.jpg',
-    alt: 'Comparativo antes e depois em espelho de participante em jornada de bem-estar',
+    alt: 'Registro comparativo ilustrativo 04 enviado pelo projeto — antes e depois',
     caption: 'Organização pessoal',
-    variant: 'contrast-edge',
   },
   {
     id: 'evolution-05',
     index: '05',
     imageSrc: '/assets/aistudio/b6eb379ad57b52d8fc80e8988b4cea2f_168ecad3.jpg',
-    alt: 'Comparativo antes e depois de perfil de participante após adotar plano de rotina',
+    alt: 'Registro comparativo ilustrativo 05 enviado pelo projeto — antes e depois',
     caption: 'Novo ritmo de hábitos',
-    variant: 'athletic-tag',
   },
 ];
 
 export const OFFER_CONTENT = {
-  title: 'Seu próximo passo começa agora!',
-  oldPrice: 'R$ 47,90',
-  newPrice: 'R$ 19,90',
-  guaranteeTagline: 'Ou você muda, ou seu dinheiro é devolvido.',
-  ctaLabel: 'QUERO GARANTIR MEU ACESSO',
-  indicators: ['Acesso digital', 'Pagamento seguro', 'Garantia de 30 dias'],
+  productName: 'Emagreça em 30 Dias',
+  eyebrow: 'Oferta oficial · Acesso digital',
+  title: 'Adquira o seu plano completo',
+  priceLabel: 'Valor único do material completo',
+  price: 'R$ 19,90',
+  accessNote:
+    'Como funciona o acesso: após a confirmação do pagamento, você recebe as orientações diretamente no e-mail cadastrado na compra para acessar o conteúdo digital.',
+  paymentRefundNote:
+    'Pagamento processado em ambiente seguro (PIX, Cartão de crédito, Cartão + PIX ou Apple Pay). Solicitações de reembolso podem ser feitas dentro do prazo de garantia de 30 dias pelos canais oficiais da plataforma de pagamento.',
+  ctaLabel: 'COMPRAR AGORA POR R$ 19,90',
+  indicators: ['Entrega digital', 'Pagamento seguro', 'Garantia de 30 dias'],
 };
 
-export const TESTIMONIALS: TestimonialItem[] = [
-  {
-    id: 'testimonial-camila',
-    name: 'Camila Rocha',
-    profession: 'Auxiliar Administrativa',
-    avatarSrc: '/assets/aistudio/e17839364de5348550a1381b21834d47_691bb57c.webp',
-    quote:
-      'Eu vivia começando segunda-feira e desistindo na quarta. Esse plano me deu direção de verdade, parece que virei outra pessoa na minha rotina.',
-  },
-  {
-    id: 'testimonial-juliana',
-    name: 'Juliana Mendes',
-    profession: 'Técnica em Enfermagem',
-    avatarSrc: '/assets/aistudio/a3a13138f2deffbf4d7b7931fc6908d4_00d81c7c.jpg',
-    quote:
-      'Com meu plantão corrido eu achava impossível me cuidar. Gostei muito porque o acesso é direto no celular e encaixei os treinos em casa sem sufoco.',
-  },
-  {
-    id: 'testimonial-patricia',
-    name: 'Patrícia Almeida',
-    profession: 'Professora',
-    avatarSrc: '/assets/aistudio/3ce1bd9a014bb624cb2d22b5cba3adfc_4673d20b.webp',
-    quote:
-      'O que mais me ganhou foi a organização. Antes eu não sabia nem o que preparar no almoço direito, agora sigo as orientações com muita facilidade.',
-  },
-  {
-    id: 'testimonial-larissa',
-    name: 'Larissa Souza',
-    profession: 'Esteticista',
-    avatarSrc: '/assets/aistudio/c607ff6f5babc738ffd6d3b6a8289ab5_88466ade.webp',
-    quote:
-      'Material super claro e sem complicação. Desde a compra até abrir o plano foi tudo muito rápido e hoje me sinto muito mais disposta no meu trabalho.',
-  },
-  {
-    id: 'testimonial-renata',
-    name: 'Renata Cardoso',
-    profession: 'Vendedora',
-    avatarSrc: '/assets/aistudio/515f9d433fceaf027b003bafcb4cd398_ce8ba868.webp',
-    quote:
-      'Esse produto me fez mudar minha cabeça e criar constância. Não tem enrolação, você abre, entende o passo a passo e já consegue aplicar no mesmo dia.',
-  },
-];
-
 export const GUARANTEE_CONTENT = {
-  title: 'Você tem 30 dias de garantia!',
+  title: 'Garantia de 30 dias',
   description:
-    'Adquira seu acesso com tranquilidade! Sua compra conta com uma garantia de 30 dias para que você tenha segurança na hora de começar.',
+    'Sua compra conta com garantia de 30 dias. Caso decida não utilizar o material dentro desse prazo, você pode solicitar o reembolso conforme os termos informados no checkout.',
+};
+
+export const RESPONSIBILITY_CONTENT = {
+  title: 'Responsabilidade, saúde e transparência',
+  points: [
+    'Conteúdo informativo voltado exclusivamente para o público adulto.',
+    'O material não incentiva dietas restritivas, práticas extremas nem substitui o acompanhamento de médico, nutricionista ou profissional de educação física, mas funciona como um meio inicial prático para ajudar você a começar a emagrecer.',
+  ],
 };
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    id: 'faq-1',
-    question: 'Para quem é o Emagreça em 30 Dias?',
+    id: 'faq-how-it-works',
+    question: 'Como funciona o programa?',
     answer:
-      'Para mulheres que desejam começar a organizar seus hábitos, melhorar sua alimentação e ter orientações sobre exercícios, mesmo que sejam iniciantes.',
+      'O Emagreça em 30 Dias é um material digital educativo que reúne um roteiro sequencial de 30 dias com orientações alimentares equilibradas, sugestões de exercícios para iniciantes e dicas de organização para aplicar na rotina no seu ritmo.',
   },
   {
-    id: 'faq-2',
-    question: 'Preciso frequentar uma academia?',
+    id: 'faq-included',
+    question: 'O que está incluído?',
     answer:
-      'Não! O material contempla alternativas para quem deseja realizar atividades em casa ou na academia, conforme o conteúdo disponibilizado.',
+      'O material inclui: plano estruturado de 30 dias, orientações alimentares práticas, sugestões de exercícios para iniciantes, alternativas de atividades para fazer em casa ou na academia e orientações para organizar a rotina.',
   },
   {
-    id: 'faq-3',
-    question: 'Como vou receber o produto?',
+    id: 'faq-access',
+    question: 'Como recebo o acesso?',
     answer:
-      'O acesso é digital. Após a confirmação da compra, você receberá as orientações para acessar seu material.',
+      'O acesso é 100% digital. Assim que o pagamento for confirmado, você receberá as instruções de acesso no e-mail informado na finalização da compra, podendo ler pelo celular, tablet ou computador.',
   },
   {
-    id: 'faq-4',
-    question: 'Por quanto tempo é o plano?',
+    id: 'faq-payment',
+    question: 'Como funciona o pagamento?',
     answer:
-      'Você terá acesso vitalício ao plano! Isso significa que poderá consultar o material sempre que quiser e colocar as orientações em prática durante 30 dias, alguns meses ou até mesmo por anos. Você decide como deseja utilizar o conteúdo e adaptar sua rotina.',
-  },
-  {
-    id: 'faq-5',
-    question: 'Como funciona a garantia?',
-    answer:
-      'A oferta apresenta uma garantia segura de 30 dias, para que você possa adquirir seu acesso com mais tranquilidade.',
-  },
-  {
-    id: 'faq-6',
-    question: 'Quais são as formas de pagamento?',
-    answer: 'Você poderá realizar seu pagamento pelas seguintes opções:',
+      'O valor único é de R$ 19,90 e o pagamento é feito diretamente na página segura de checkout através das seguintes opções:',
     paymentMethods: [
       { id: 'pix', label: 'PIX', iconName: 'qr' },
       { id: 'credit-card', label: 'Cartão de crédito', iconName: 'card' },
@@ -320,15 +280,27 @@ export const FAQ_ITEMS: FaqItem[] = [
     ],
   },
   {
-    id: 'faq-7',
-    question: 'Como faço para adquirir?',
+    id: 'faq-refund',
+    question: 'Quais são as condições de reembolso?',
     answer:
-      'Basta clicar em qualquer botão de compra disponível aqui no site e concluir seu pedido na página de compra. É simples e rápido!',
+      'A compra possui garantia de 30 dias. Se dentro desse período você decidir solicitar o reembolso, basta pedir diretamente pelo suporte da plataforma onde o pagamento foi processado.',
+  },
+  {
+    id: 'faq-gym',
+    question: 'Preciso frequentar uma academia?',
+    answer:
+      'Não é obrigatório. O material traz alternativas de atividades pensadas tanto para quem prefere treinar em casa quanto para quem já frequenta academia.',
+  },
+  {
+    id: 'faq-audience',
+    question: 'Para quem o material é indicado?',
+    answer:
+      'É voltado para adultos que desejam organizar hábitos de alimentação e exercícios de forma equilibrada. Caso possua condições de saúde específicas, procure orientação profissional antes de iniciar.',
   },
 ];
 
 export const FOOTER_CONTENT = {
   productName: 'Emagreça em 30 Dias',
-  encouragement: 'Dê o primeiro passo hoje para construir uma rotina mais organizada e saudável.',
+  encouragement: 'Organize sua rotina com passos práticos, clareza e respeito ao seu ritmo.',
   copyrightLine: '© 2026 Emagreça em 30 Dias · Todos os direitos reservados · Autora: Juliana Silva',
 };

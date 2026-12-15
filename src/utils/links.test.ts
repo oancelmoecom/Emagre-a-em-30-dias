@@ -10,24 +10,24 @@ import {
 import { toggleFaqItem } from './faqLogic';
 
 test('parseYouTubeVideoId extracts exact VSL ID from official youtu.be link', () => {
-  assert.equal(parseYouTubeVideoId(OFFICIAL_VSL_URL), 'x990GLeFeHI');
+  assert.equal(parseYouTubeVideoId(OFFICIAL_VSL_URL), 'qT8vpv8ECZY');
 });
 
 test('parseYouTubeVideoId handles standard watch and embed URLs', () => {
   assert.equal(
-    parseYouTubeVideoId('https://www.youtube.com/watch?v=x990GLeFeHI&feature=share'),
-    'x990GLeFeHI',
+    parseYouTubeVideoId('https://www.youtube.com/watch?v=qT8vpv8ECZY&feature=share'),
+    'qT8vpv8ECZY',
   );
   assert.equal(
-    parseYouTubeVideoId('https://www.youtube.com/embed/x990GLeFeHI'),
-    'x990GLeFeHI',
+    parseYouTubeVideoId('https://www.youtube.com/embed/qT8vpv8ECZY'),
+    'qT8vpv8ECZY',
   );
   assert.equal(parseYouTubeVideoId('not-a-url'), null);
 });
 
-test('buildYouTubeEmbedUrl returns responsive embed endpoint for official VSL', () => {
+test('buildYouTubeEmbedUrl returns privacy-enhanced embed endpoint for official VSL', () => {
   const embed = buildYouTubeEmbedUrl(OFFICIAL_VSL_URL);
-  assert.ok(embed.startsWith('https://www.youtube.com/embed/x990GLeFeHI?'));
+  assert.ok(embed.startsWith('https://www.youtube-nocookie.com/embed/qT8vpv8ECZY?'));
 });
 
 test('buildCheckoutUrl returns exact base URL when no tracking params exist', () => {

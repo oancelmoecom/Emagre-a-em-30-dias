@@ -10,7 +10,6 @@ import { HeroVslSection } from './components/HeroVslSection';
 import { IdentificationSection } from './components/IdentificationSection';
 import { MarqueeBanner } from './components/MarqueeBanner';
 import { OfferSection } from './components/OfferSection';
-import { TestimonialsSection } from './components/TestimonialsSection';
 import { TopBar } from './components/TopBar';
 import { buildCheckoutUrl, OFFICIAL_CHECKOUT_URL } from './utils/links';
 
@@ -25,14 +24,13 @@ export default function App() {
       <div className="min-h-screen bg-[#080808] text-white">
         <TopBar checkoutUrl={checkoutUrl} />
         <main>
-          <HeroVslSection />
+          <HeroVslSection checkoutUrl={checkoutUrl} />
           <MarqueeBanner />
           <IdentificationSection />
           <DeliverablesSection />
           <BenefitsSection />
           <BeforeAfterSection />
           <OfferSection checkoutUrl={checkoutUrl} />
-          <TestimonialsSection />
           <GuaranteeSection />
           <FaqSection />
         </main>

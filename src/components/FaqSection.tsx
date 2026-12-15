@@ -17,21 +17,23 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="bg-white py-16 sm:py-24 text-[#080808]"
+      className="bg-white py-14 sm:py-20 text-[#080808]"
       aria-labelledby="faq-heading"
     >
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal className="text-center">
-          <p className="text-xs font-semibold tracking-wide text-[#EF152D]">Tire suas dúvidas</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#EF152D]">
+            Tire suas dúvidas
+          </p>
           <h2
             id="faq-heading"
-            className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[#080808]"
+            className="mt-2 font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-[#080808]"
           >
             Perguntas frequentes
           </h2>
         </ScrollReveal>
 
-        <ScrollReveal delay={0.08} className="mt-10 divide-y divide-zinc-200 border-y border-zinc-200">
+        <ScrollReveal className="mt-8 divide-y divide-zinc-200 border-y border-zinc-200">
           {FAQ_ITEMS.map((item, idx) => {
             const isOpen = openIndex === idx;
             const panelId = `faq-panel-${item.id}`;
@@ -46,7 +48,7 @@ export function FaqSection() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex((prev) => toggleFaqItem(prev, idx))}
-                    className="flex w-full items-center justify-between gap-4 py-5 text-left font-display text-base sm:text-lg font-bold text-[#080808] transition-colors hover:text-[#EF152D]"
+                    className="flex w-full items-center justify-between gap-4 py-4 sm:py-5 text-left font-display text-base sm:text-lg font-bold text-[#080808] transition-colors hover:text-[#EF152D]"
                   >
                     <span>{item.question}</span>
                     <ChevronDown
@@ -65,7 +67,7 @@ export function FaqSection() {
                     aria-labelledby={buttonId}
                     className="pb-5 text-sm sm:text-base leading-relaxed text-zinc-600"
                   >
-                    <p className="pr-8">{item.answer}</p>
+                    <p className="pr-4 sm:pr-8">{item.answer}</p>
 
                     {item.paymentMethods && (
                       <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
